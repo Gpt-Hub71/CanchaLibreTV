@@ -1,11 +1,10 @@
-name: Prueba Cancha Libre
+name: Prueba
 
-"on":
+on:
   workflow_dispatch:
 
 jobs:
   prueba:
     runs-on: ubuntu-latest
     steps:
-      - name: Verificar
-        run: echo "Funciona"
+      - run: echo hola
