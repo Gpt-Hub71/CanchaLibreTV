@@ -1,10 +1,36 @@
-name: Prueba
+
+name: Crear APK Cancha Libre TV
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
-  prueba:
+  construir:
     runs-on: ubuntu-latest
+
     steps:
-      - run: echo hola
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Preparar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Dar permisos a Gradle
+        run: chmod +x gradlew
+        working-directory: Principal
+
+      - name: Compilar APK
+        run: ./gradlew assembleDebug
+        working-directory: Principal
+
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cancha-Libre-TV-APK
+          path: Principal/app/build/outputs/apk/debug/*.apk
