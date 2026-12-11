@@ -7,7 +7,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Descargar proyecto
+          - name: Descargar proyecto
         uses: actions/checkout@v4
 
       - name: Configurar Java
@@ -17,8 +17,8 @@ jobs:
           java-version: '17'
 
       - name: Compilar APK
-        working-directory: Principal
         run: |
+          cd Principal
           chmod +x gradlew
           ./gradlew assembleDebug
 
