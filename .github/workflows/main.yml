@@ -2,7 +2,6 @@ name: Prueba Cancha Libre
 
 "on":
   workflow_dispatch:
-  workflow_dispatch:
 
 jobs:
   prueba:
