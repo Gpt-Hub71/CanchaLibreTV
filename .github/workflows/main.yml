@@ -23,14 +23,14 @@ jobs:
 
       - name: Dar permisos a Gradle
         run: chmod +x gradlew
-        working-directory: Principal
+        
 
       - name: Compilar APK
         run: ./gradlew assembleDebug
-        working-directory: Principal
+        
 
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
           name: Cancha-Libre-TV-APK
-          path: Principal/app/build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/debug/*.apk
